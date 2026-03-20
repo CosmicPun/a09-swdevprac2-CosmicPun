@@ -1,16 +1,12 @@
 "use client";
 
-export default function InterectiveCard({
+export default function InteractiveCard({
   children,
   contentName,
 }: {
   children: React.ReactNode;
   contentName: string;
 }) {
-  // function OnCardSelected() {
-  //   alert("You Select " + contentName);
-  // }
-
   function OnCardMouseAction(event: React.SyntheticEvent) {
     if (event.type === "mouseover") {
       event.currentTarget.classList.remove("shadow-lg", "bg-white");
@@ -23,8 +19,7 @@ export default function InterectiveCard({
 
   return (
     <div
-      className="w-[200px] h-[300px] rounded-lg shadow-lg bg-white"
-      // onClick={OnCardSelected}
+      className="w-[260px] h-[340px] rounded-2xl shadow-md bg-white border border-gray-100 transition-all duration-300 ease-in-out flex flex-col group overflow-hidden"
       onMouseOver={(e) => OnCardMouseAction(e)}
       onMouseOut={(e) => OnCardMouseAction(e)}
     >
