@@ -2,7 +2,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
- 
+import { useSession } from 'next-auth/react';
+
 export default function Banner() {
   const covers = [
     "/img/cover.jpg",
@@ -13,7 +14,7 @@ export default function Banner() {
  
   const [index, setIndex] = useState(0);
   const router = useRouter();
- 
+  const { data: session } = useSession();
   const handleBannerClick = () => {
     setIndex((prev) => (prev + 1) % covers.length);
   };
@@ -43,6 +44,11 @@ export default function Banner() {
       >
         Select Venue
       </button>
+      {session ? (
+        <div className="z-30 absolute top-5 right-10 font-semibold text-xl">
+          Welcome {session.user?.name}
+        </div>
+      ) : null}
     </div>
   );
 }
